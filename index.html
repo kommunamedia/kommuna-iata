@@ -638,16 +638,30 @@ table.cost-tbl tr.total-row td:last-child { color: var(--accent); font-size: 14p
 <script>
 var state = { margin: 50, fx: 17, platforms: 2, cg: 5, tier: 'standard' };
 var BASE_COST_MXN = 93500;
-var TIER_PRICES = { lean: 8000, standard: 11000, premium: 15000 };
+
+// Base prices per tier (at their included platform count)
+// Lean includes 2 platforms, Standard 4, Premium 7
+var TIER_BASE  = { lean: 8000,  standard: 11000, premium: 15000 };
+var TIER_PLAT  = { lean: 2,     standard: 4,     premium: 7     };
+var PLAT_FEE   = 500; // USD per extra platform
 
 function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 function pct(n) { return '~' + Math.round(n) + '%'; }
+
+// Compute tier price accounting for platform overages
+function tierPrice(key, platforms) {
+  var base  = TIER_BASE[key];
+  var limit = TIER_PLAT[key];
+  var extra = Math.max(0, platforms - limit);
+  return base + extra * PLAT_FEE;
+}
 
 function selectTier(t) {
   state.tier = t;
   ['lean','standard','premium'].forEach(function(id) {
     document.getElementById('tier-' + id).classList.toggle('active', id === t);
   });
+  update();
 }
 
 function changePlat(d) {
@@ -667,77 +681,86 @@ function update() {
   document.getElementById('marginVal').textContent = state.margin + '%';
   document.getElementById('fxVal').textContent = state.fx;
 
-  // Cost
-  var baseCostUSD = Math.round(BASE_COST_MXN / state.fx);
-  var platDelta   = state.platforms - 2;
-  var platSurch   = platDelta >= 0 ? platDelta * 500 : platDelta * 400;
-  var costUSD     = baseCostUSD + platSurch;
-  var price       = Math.round(costUSD / (1 - state.margin / 100));
-  var profit      = price - costUSD;
+  var p           = state.platforms;
+  var costUSD     = Math.round(BASE_COST_MXN / state.fx);
 
-  // Key numbers
-  document.getElementById('m-cost').textContent     = fmt(costUSD);
-  document.getElementById('m-cost-mxn').textContent = '\u2248 ' + fmt(costUSD * state.fx) + ' MXN';
-  document.getElementById('m-price').textContent    = fmt(price);
-  document.getElementById('m-price-mxn').textContent= '\u2248 ' + fmt(price * state.fx) + ' MXN';
-  document.getElementById('m-margin').textContent   = state.margin + '%';
-  document.getElementById('m-profit').textContent   = fmt(profit) + ' profit / mo';
-  document.getElementById('m-annual').textContent   = fmt(price * 12);
-  document.getElementById('m-annual-profit').textContent = fmt(profit * 12) + ' gross profit / yr';
+  // Compute each tier's quoted price
+  var prices = {
+    lean:     tierPrice('lean',     p),
+    standard: tierPrice('standard', p),
+    premium:  tierPrice('premium',  p)
+  };
 
-  // Tier margins & prices
+  // Selected tier drives the key metrics
+  var selPrice  = prices[state.tier];
+  var selProfit = selPrice - costUSD;
+  var selMargin = Math.round((selProfit / selPrice) * 100);
+
+  // Key numbers — reflect selected tier
+  document.getElementById('m-cost').textContent      = fmt(costUSD);
+  document.getElementById('m-cost-mxn').textContent  = '\u2248 ' + fmt(costUSD * state.fx) + ' MXN';
+  document.getElementById('m-price').textContent     = fmt(selPrice);
+  document.getElementById('m-price-mxn').textContent = '\u2248 ' + fmt(selPrice * state.fx) + ' MXN';
+  document.getElementById('m-margin').textContent    = selMargin + '%';
+  document.getElementById('m-profit').textContent    = fmt(selProfit) + ' profit / mo';
+  document.getElementById('m-annual').textContent    = fmt(selPrice * 12);
+  document.getElementById('m-annual-profit').textContent = fmt(selProfit * 12) + ' gross profit / yr';
+
+  // Update each tier card price, MXN, margin, annual
   ['lean', 'standard', 'premium'].forEach(function(t) {
-    var tp = TIER_PRICES[t];
-    var m  = Math.round((1 - costUSD / tp) * 100);
-    document.getElementById(t + '-margin').textContent = pct(m);
+    var tp     = prices[t];
+    var profit = tp - costUSD;
+    var margin = Math.round((profit / tp) * 100);
+    var priceEl = document.getElementById(t === 'standard' ? 'std-price' : t === 'premium' ? 'prem-price' : 'lean-price');
+    if (priceEl) priceEl.textContent = fmt(tp);
+    document.getElementById(t + '-margin').textContent = '~' + margin + '%';
     document.getElementById(t + '-annual').textContent = fmt(tp * 12) + ' / yr';
-    document.getElementById(t + '-mxn').textContent = '\u2248 ' + fmt(tp * state.fx) + ' MXN';
+    document.getElementById(t + '-mxn').textContent    = '\u2248 ' + fmt(tp * state.fx) + ' MXN';
   });
 
   // Controls info
-  var info = '';
-  if (platSurch > 0) info = 'Platform add-on: +' + fmt(platSurch) + ' / mo to base cost';
-  else if (platSurch < 0) info = 'Platform reduction: ' + fmt(platSurch) + ' / mo from base cost';
-  else info = 'Base cost includes 2 platforms & standard team';
+  var extraPlat = Math.max(0, p - 2);
+  var info = extraPlat > 0
+    ? 'Platform add-on: +' + fmt(extraPlat * PLAT_FEE) + ' / mo reflected in tier prices below'
+    : 'Base cost includes standard team — platform add-ons reflected in tier prices';
   document.getElementById('controls-info').textContent = info;
 
-  // Platform analysis per tier
-  var p = state.platforms;
-  // Tier platform limits: lean=2, standard=4, premium=unlimited(7)
-  var limits = { lean: 2, standard: 4, premium: 7 };
+  // Platform analysis per tier card
+  function applyPlatTier(valId, alertId, tierKey) {
+    var limit    = TIER_PLAT[tierKey];
+    var isMax    = tierKey === 'premium';
+    var el       = document.getElementById(valId);
+    var alEl     = document.getElementById(alertId);
+    var extra    = p - limit;
 
-  function applyPlatTier(valId, alertId, limit, isUnlimited) {
-    var el  = document.getElementById(valId);
-    var alEl = document.getElementById(alertId);
     el.textContent = p + (p === 1 ? ' platform' : ' platforms');
+    alEl.className = 'tier-alert';
 
-    alEl.className = 'tier-alert'; // reset
-
-    if (isUnlimited) {
+    if (isMax && p <= limit) {
       el.style.color = 'var(--accent)';
-      if (p > 4) {
-        alEl.classList.add('ok');
-        alEl.textContent = '✓ All ' + p + ' platforms covered — no add-on needed.';
-      }
-    } else if (p > limit) {
-      var extra = p - limit;
-      el.style.color = 'var(--red)';
-      alEl.classList.add('over');
-      alEl.textContent = '⚠ ' + extra + ' platform' + (extra > 1 ? 's' : '') + ' over tier limit (' + limit + ' included). Add-on cost applies: +$' + (extra * 500).toLocaleString() + '/mo.';
-    } else if (p === limit) {
+    } else if (isMax && p > limit) {
+      // Premium absorbs all — shouldn't happen at max 7 but handle gracefully
+      el.style.color = 'var(--accent)';
+    } else if (extra > 0) {
+      el.style.color = 'var(--yellow)';
+      alEl.classList.add('warn');
+      alEl.textContent = '+' + extra + ' platform' + (extra > 1 ? 's' : '') + ' above base — +' + fmt(extra * PLAT_FEE) + '/mo added to this tier price.';
+    } else if (extra === 0) {
       el.style.color = 'var(--accent)';
       alEl.classList.add('ok');
-      alEl.textContent = '✓ Exactly at tier limit — no extra cost.';
+      alEl.textContent = '\u2713 At included limit — no add-on.';
     } else {
-      el.style.color = p < 2 ? 'var(--accent)' : 'var(--text-dim)';
+      el.style.color = 'var(--text-dim)';
     }
   }
 
-  applyPlatTier('lean-plat-val', 'lean-alert', limits.lean, false);
-  applyPlatTier('std-plat-val',  'std-alert',  limits.standard, false);
-  applyPlatTier('prem-plat-val', 'prem-alert', limits.premium, true);
+  applyPlatTier('lean-plat-val', 'lean-alert', 'lean');
+  applyPlatTier('std-plat-val',  'std-alert',  'standard');
+  applyPlatTier('prem-plat-val', 'prem-alert', 'premium');
 
   // Cost detail
+  var platSurch = Math.max(0, p - 2) * PLAT_FEE;
+  var platDelta = p - 2;
   document.getElementById('d-pm').textContent   = fmt(43000 / state.fx);
   document.getElementById('d-gd').textContent   = fmt(30000 / state.fx);
   document.getElementById('d-dev').textContent  = fmt(5000  / state.fx);
@@ -745,11 +768,10 @@ function update() {
   document.getElementById('d-ls').textContent   = fmt(1500  / state.fx);
   document.getElementById('d-total').textContent = fmt(costUSD);
   document.getElementById('d-cost-ref').textContent = fmt(costUSD);
-  if (platSurch !== 0) {
-    var sign = platSurch > 0 ? '+' : '';
-    document.getElementById('d-plat-label').textContent = 'Platform add-on (' + (platDelta > 0 ? '+' : '') + platDelta + ' platforms)';
-    document.getElementById('d-plat').textContent = sign + fmt(Math.abs(platSurch));
-    document.getElementById('d-plat').style.color = platSurch > 0 ? 'var(--yellow)' : 'var(--accent)';
+  if (platSurch > 0) {
+    document.getElementById('d-plat-label').textContent = 'Platform add-on (+' + platDelta + ' platforms)';
+    document.getElementById('d-plat').textContent = '+' + fmt(platSurch);
+    document.getElementById('d-plat').style.color = 'var(--yellow)';
   } else {
     document.getElementById('d-plat-label').textContent = 'Platform add-on (0 extra)';
     document.getElementById('d-plat').textContent = '\u2014';
