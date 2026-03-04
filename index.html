@@ -341,7 +341,7 @@ table.cost-tbl tr.total-row td:last-child { color: var(--accent); font-size: 14p
       <div class="metric-sub" id="m-cost-mxn">&#8776; $93,500 MXN</div>
     </div>
     <div class="metric featured">
-      <div class="metric-label">Recommended Price</div>
+      <div class="metric-label">Selected Iguala Price</div>
       <div class="metric-value green" id="m-price">$11,000</div>
       <div class="metric-sub" id="m-price-mxn">&#8776; $187,000 MXN</div>
     </div>
@@ -358,42 +358,76 @@ table.cost-tbl tr.total-row td:last-child { color: var(--accent); font-size: 14p
   </div>
 
   <!-- TIERS -->
-  <div class="section-title">Tier Options &mdash; click to select</div>
+  <div class="section-title">Iguala Options &mdash; click to select</div>
   <div class="tiers">
 
-    <!-- LEAN -->
+    <!-- PERFORMANCE ONLY -->
     <div class="tier" id="tier-lean" onclick="selectTier('lean')">
-      <div class="tier-label">Lean Tier</div>
+      <div class="tier-label">Iguala A &mdash; Performance Only</div>
       <div class="tier-price-wrap">
-        <span class="tier-price-main" id="lean-price">$8,000</span>
+        <span class="tier-price-main" id="lean-price">$7,000</span>
         <span class="tier-price-per"> / mo</span>
       </div>
-      <div class="tier-price-mxn" id="lean-mxn">&#8776; $136,000 MXN</div>
+      <div class="tier-price-mxn" id="lean-mxn">&#8776; $119,000 MXN</div>
       <hr class="tier-divider"/>
       <div class="tier-rows">
-        <div class="tier-row"><span class="tier-row-key">Campaign Groups</span><span class="tier-row-val yellow">Up to 3</span></div>
-        <div class="tier-row"><span class="tier-row-key">Creative Assets / mo</span><span class="tier-row-val yellow">Up to 100</span></div>
-        <div class="tier-row"><span class="tier-row-key">Platforms</span><span class="tier-row-val" id="lean-plat-val">2 included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Campaign Groups</span><span class="tier-row-val yellow">Up to 5</span></div>
+        <div class="tier-row"><span class="tier-row-key">Platforms</span><span class="tier-row-val" id="lean-plat-val">Up to 4</span></div>
         <div class="tier-row"><span class="tier-row-key">Performance Lead</span><span class="tier-row-val green">Dedicated</span></div>
-        <div class="tier-row"><span class="tier-row-key">Strategy Director</span><span class="tier-row-val" style="color:var(--text-muted)">Not included</span></div>
-        <div class="tier-row"><span class="tier-row-key">Graphic Designer</span><span class="tier-row-val yellow">Shared</span></div>
-        <div class="tier-row"><span class="tier-row-key">Looker Dashboard</span><span class="tier-row-val" style="color:var(--text-muted)">Not included</span></div>
-        <div class="tier-row"><span class="tier-row-key">Reporting</span><span class="tier-row-val">Weekly</span></div>
+        <div class="tier-row"><span class="tier-row-key">Strategy Director</span><span class="tier-row-val yellow">Shared</span></div>
+        <div class="tier-row"><span class="tier-row-key">Full-funnel strategy</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Weekly optimization</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">A/B testing roadmap</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Looker Dashboard</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Monday.com</span><span class="tier-row-val green">4 users</span></div>
+        <div class="tier-row"><span class="tier-row-key">Creative Assets</span><span class="tier-row-val" style="color:var(--red)">Not included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Graphic Designer</span><span class="tier-row-val" style="color:var(--red)">Not included</span></div>
       </div>
       <div class="tier-alert" id="lean-alert"></div>
       <div class="tier-margin-row">
         <div>
           <div class="tier-margin-label">Gross Margin</div>
-          <div class="tier-annual" id="lean-annual">$96,000 / yr</div>
+          <div class="tier-annual" id="lean-annual">$84,000 / yr</div>
         </div>
-        <div class="tier-margin-val" id="lean-margin">~31%</div>
+        <div class="tier-margin-val" id="lean-margin">~51%</div>
       </div>
     </div>
 
-    <!-- STANDARD -->
+    <!-- CREATIVE ONLY -->
+    <div class="tier" id="tier-premium" onclick="selectTier('premium')">
+      <div class="tier-label">Iguala B &mdash; Creative Only</div>
+      <div class="tier-price-wrap">
+        <span class="tier-price-main" id="prem-price">$4,500</span>
+        <span class="tier-price-per"> / mo</span>
+      </div>
+      <div class="tier-price-mxn" id="premium-mxn">&#8776; $76,500 MXN</div>
+      <hr class="tier-divider"/>
+      <div class="tier-rows">
+        <div class="tier-row"><span class="tier-row-key">Creative Assets / mo</span><span class="tier-row-val yellow">Up to 200</span></div>
+        <div class="tier-row"><span class="tier-row-key">Senior Graphic Designer</span><span class="tier-row-val green">Dedicated</span></div>
+        <div class="tier-row"><span class="tier-row-key">Design Director</span><span class="tier-row-val yellow">Shared</span></div>
+        <div class="tier-row"><span class="tier-row-key">Static creatives</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Video / audio assets</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Copywriting</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Asset adaptation</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Messaging consistency</span><span class="tier-row-val green">Included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Campaign management</span><span class="tier-row-val" style="color:var(--red)">Not included</span></div>
+        <div class="tier-row"><span class="tier-row-key">Looker Dashboard</span><span class="tier-row-val" style="color:var(--red)">Not included</span></div>
+      </div>
+      <div class="tier-alert" id="prem-alert"></div>
+      <div class="tier-margin-row">
+        <div>
+          <div class="tier-margin-label">Gross Margin</div>
+          <div class="tier-annual" id="premium-annual">$54,000 / yr</div>
+        </div>
+        <div class="tier-margin-val" id="premium-margin">~54%</div>
+      </div>
+    </div>
+
+    <!-- BUNDLE -->
     <div class="tier active" id="tier-standard" onclick="selectTier('standard')">
       <div class="tier-rec-badge">Recommended</div>
-      <div class="tier-label">Standard Tier</div>
+      <div class="tier-label">Bundle &mdash; Performance + Creative</div>
       <div class="tier-price-wrap">
         <span class="tier-price-main" id="std-price">$11,000</span>
         <span class="tier-price-per"> / mo</span>
@@ -405,11 +439,11 @@ table.cost-tbl tr.total-row td:last-child { color: var(--accent); font-size: 14p
         <div class="tier-row"><span class="tier-row-key">Creative Assets / mo</span><span class="tier-row-val yellow">Up to 200</span></div>
         <div class="tier-row"><span class="tier-row-key">Platforms</span><span class="tier-row-val" id="std-plat-val">Up to 4</span></div>
         <div class="tier-row"><span class="tier-row-key">Performance Lead</span><span class="tier-row-val green">Dedicated</span></div>
+        <div class="tier-row"><span class="tier-row-key">Senior Graphic Designer</span><span class="tier-row-val green">Dedicated</span></div>
         <div class="tier-row"><span class="tier-row-key">Strategy Director</span><span class="tier-row-val yellow">Shared</span></div>
-        <div class="tier-row"><span class="tier-row-key">Graphic Designer</span><span class="tier-row-val green">Dedicated</span></div>
         <div class="tier-row"><span class="tier-row-key">Looker Dashboard</span><span class="tier-row-val green">Included</span></div>
         <div class="tier-row"><span class="tier-row-key">Monday.com</span><span class="tier-row-val green">4 users</span></div>
-        <div class="tier-row"><span class="tier-row-key">Reporting</span><span class="tier-row-val">Weekly + Monthly</span></div>
+        <div class="tier-row"><span class="tier-row-key">Bundle saving vs separate</span><span class="tier-row-val green">-$500 / mo</span></div>
       </div>
       <div class="tier-alert" id="std-alert"></div>
       <div class="tier-margin-row">
@@ -420,138 +454,98 @@ table.cost-tbl tr.total-row td:last-child { color: var(--accent); font-size: 14p
         <div class="tier-margin-val" id="standard-margin">~50%</div>
       </div>
     </div>
-
-    <!-- PREMIUM -->
-    <div class="tier" id="tier-premium" onclick="selectTier('premium')">
-      <div class="tier-label">Premium Tier</div>
-      <div class="tier-price-wrap">
-        <span class="tier-price-main" id="prem-price">$15,000</span>
-        <span class="tier-price-per"> / mo</span>
-      </div>
-      <div class="tier-price-mxn" id="premium-mxn">&#8776; $255,000 MXN</div>
-      <hr class="tier-divider"/>
-      <div class="tier-rows">
-        <div class="tier-row"><span class="tier-row-key">Campaign Groups</span><span class="tier-row-val yellow">Up to 8</span></div>
-        <div class="tier-row"><span class="tier-row-key">Creative Assets / mo</span><span class="tier-row-val yellow">Up to 300</span></div>
-        <div class="tier-row"><span class="tier-row-key">Platforms</span><span class="tier-row-val" id="prem-plat-val">All available</span></div>
-        <div class="tier-row"><span class="tier-row-key">Performance Lead</span><span class="tier-row-val green">Dedicated</span></div>
-        <div class="tier-row"><span class="tier-row-key">Strategy Director</span><span class="tier-row-val green">Dedicated</span></div>
-        <div class="tier-row"><span class="tier-row-key">Graphic Designer</span><span class="tier-row-val green">Dedicated</span></div>
-        <div class="tier-row"><span class="tier-row-key">Looker Dashboard</span><span class="tier-row-val green">Included</span></div>
-        <div class="tier-row"><span class="tier-row-key">CRO Consulting</span><span class="tier-row-val green">Included</span></div>
-        <div class="tier-row"><span class="tier-row-key">Landing Page Dev</span><span class="tier-row-val green">Included</span></div>
-        <div class="tier-row"><span class="tier-row-key">Reporting</span><span class="tier-row-val">Biweekly Executive</span></div>
-      </div>
-      <div class="tier-alert" id="prem-alert"></div>
-      <div class="tier-margin-row">
-        <div>
-          <div class="tier-margin-label">Gross Margin</div>
-          <div class="tier-annual" id="premium-annual">$180,000 / yr</div>
-        </div>
-        <div class="tier-margin-val" id="premium-margin">~63%</div>
-      </div>
-    </div>
   </div>
 
   <!-- WHAT'S INCLUDED -->
-  <div class="section-title">What's Included</div>
+  <div class="section-title">Scope Comparison</div>
   <div class="included-table-wrap">
     <table class="inc-table">
       <thead>
         <tr>
-          <th style="width:40%">Deliverable</th>
-          <th class="center">Lean</th>
-          <th class="center">Standard</th>
-          <th class="center">Premium</th>
+          <th style="width:42%">Deliverable</th>
+          <th class="center">Iguala A<br/><span style="color:var(--accent);font-weight:700">Performance</span></th>
+          <th class="center">Iguala B<br/><span style="color:var(--accent);font-weight:700">Creative</span></th>
+          <th class="center">Bundle<br/><span style="color:var(--accent);font-weight:700">A + B</span></th>
         </tr>
       </thead>
       <tbody>
         <tr class="cat-row"><td colspan="4">Performance Marketing</td></tr>
-        <tr>
-          <td>Full-funnel strategy (TOFU / MOFU / BOFU)</td>
+        <tr><td>Full-funnel strategy (TOFU / MOFU / BOFU)</td>
+          <td class="center"><span class="check">&#10003;</span></td>
           <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr><td>Campaign setup, audit &amp; restructuring</td>
           <td class="center"><span class="check">&#10003;</span></td>
+          <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr><td>Weekly optimization &amp; reporting</td>
           <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
-        <tr>
-          <td>Campaign setup, audit &amp; restructuring</td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
-        <tr>
-          <td>Weekly optimization &amp; reporting</td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
-        <tr>
-          <td>Campaign Groups managed<br/><span class="limit-tag" id="lean-cg-tag">Max 3</span></td>
-          <td class="center"><span class="limit-tag">3</span></td>
+          <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr><td>Campaign Groups managed</td>
           <td class="center"><span class="limit-tag">5</span></td>
-          <td class="center"><span class="limit-tag">8</span></td>
-        </tr>
-        <tr>
-          <td>A/B testing roadmap &amp; insights</td>
           <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="limit-tag">5</span></td></tr>
+        <tr><td>A/B testing roadmap &amp; insights</td>
           <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
-        <tr>
-          <td>Custom Looker Studio dashboard (ROAS-focused)</td>
           <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr><td>Looker Studio dashboard (ROAS-focused)</td>
           <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
-        <tr>
-          <td>CRO recommendations (copy, audiences, landing pages)</td>
           <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr><td>CRO recommendations</td>
           <td class="center"><span class="partial">Partial</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
+          <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="partial">Partial</span></td></tr>
         <tr class="cat-row"><td colspan="4">Creative &amp; Design</td></tr>
-        <tr>
-          <td>Platform-specific creatives (static, audio, video)</td>
+        <tr><td>Platform-specific creatives (static, audio, video)</td>
+          <td class="center"><span class="dash">&#8212;</span></td>
           <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
-        <tr>
-          <td>Assets / month<br/></td>
-          <td class="center"><span class="limit-tag">100</span></td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr><td>Assets / month</td>
+          <td class="center"><span class="dash">&#8212;</span></td>
           <td class="center"><span class="limit-tag">200</span></td>
-          <td class="center"><span class="limit-tag">300</span></td>
-        </tr>
-        <tr>
-          <td>Copywriting for all platforms</td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
-        <tr>
-          <td>Landing page development support</td>
-          <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="limit-tag">200</span></td></tr>
+        <tr><td>Copywriting for all platforms</td>
           <td class="center"><span class="dash">&#8212;</span></td>
           <td class="center"><span class="check">&#10003;</span></td>
-        </tr>
-        <tr class="cat-row"><td colspan="4">Tools &amp; Collaboration</td></tr>
-        <tr>
-          <td>Monday.com task management (4 users)</td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr><td>Asset adaptation (existing video / images)</td>
           <td class="center"><span class="dash">&#8212;</span></td>
           <td class="center"><span class="check">&#10003;</span></td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr class="cat-row"><td colspan="4">Team &amp; Tools</td></tr>
+        <tr><td>Performance Lead</td>
+          <td class="center"><span class="green-tag">Dedicated</span></td>
+          <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="green-tag">Dedicated</span></td></tr>
+        <tr><td>Senior Graphic Designer</td>
+          <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="green-tag">Dedicated</span></td>
+          <td class="center"><span class="green-tag">Dedicated</span></td></tr>
+        <tr><td>Monday.com (4 users)</td>
           <td class="center"><span class="check">&#10003;</span></td>
+          <td class="center"><span class="dash">&#8212;</span></td>
+          <td class="center"><span class="check">&#10003;</span></td></tr>
+        <tr class="cat-row"><td colspan="4">Pricing</td></tr>
+        <tr style="font-size:13px;">
+          <td><strong>Monthly Price (USD)</strong></td>
+          <td class="center"><strong id="tbl-lean-price" style="color:var(--text)">$7,000</strong></td>
+          <td class="center"><strong id="tbl-prem-price" style="color:var(--text)">$4,500</strong></td>
+          <td class="center"><strong id="tbl-std-price" style="color:var(--accent)">$11,000</strong></td>
         </tr>
         <tr>
-          <td>Office 365 communication integration</td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
+          <td>Annual Revenue</td>
+          <td class="center" id="tbl-lean-annual">$84,000</td>
+          <td class="center" id="tbl-prem-annual">$54,000</td>
+          <td class="center" id="tbl-std-annual" style="color:var(--accent)">$132,000</td>
         </tr>
         <tr>
-          <td>Quarterly strategy review</td>
-          <td class="center"><span class="dash">&#8212;</span></td>
-          <td class="center"><span class="dash">&#8212;</span></td>
-          <td class="center"><span class="check">&#10003;</span></td>
+          <td>Gross Margin</td>
+          <td class="center" id="tbl-lean-margin">~51%</td>
+          <td class="center" id="tbl-prem-margin">~54%</td>
+          <td class="center" id="tbl-std-margin" style="color:var(--accent)">~50%</td>
         </tr>
       </tbody>
     </table>
@@ -562,21 +556,20 @@ table.cost-tbl tr.total-row td:last-child { color: var(--accent); font-size: 14p
   <div class="rec-box">
     <div class="rec-icon">&#9733;</div>
     <div>
-      <div class="rec-title">Propose Standard Tier at $11,000 USD / month</div>
+      <div class="rec-title">Open with the Bundle at $11,000 USD / month &mdash; present the two igualas as a backup</div>
       <div class="rec-body">
-        At <strong>50% gross margin</strong>, this is the optimal price for a dedicated full-service retainer covering 5 IATA product lines.
-        It positions KOMMUNA as a <strong>premium partner</strong>&mdash;above mid-market agencies ($4k&ndash;$8k) but below top global firms ($15k+)&mdash;which is the right place for a client like IATA.
+        The <strong>Bundle at $11,000</strong> is the strongest opening offer: it gives IATA a single point of contact for both strategy and creative, and saves them $500/mo vs buying separately. At 50% margin, it is the most profitable scenario for KOMMUNA.
         <br/><br/>
-        If IATA signals price sensitivity, open with <strong>Lean at $8,000</strong> as an entry point, with a clear upgrade path. Never quote below $8,000, as it risks margin erosion with any scope additions.
-        Consider a <strong>one-time onboarding fee of $3,000&ndash;$5,000</strong> for Month 1 audit, restructuring and strategy setup.
+        If IATA wants to phase the engagement or has an existing creative supplier, offer <strong>Iguala A (Performance Only) at $7,000</strong>. If they have an in-house media team and only need creative output, offer <strong>Iguala B (Creative Only) at $4,500</strong>. Avoid discounting either iguala below its floor price.
+        <br/><br/>
+        Regardless of which option they choose, consider a <strong>one-time onboarding fee of $3,000&ndash;$5,000</strong> for Month 1 audit, strategy setup and creative briefing.
       </div>
       <div class="rec-pills">
-        <span class="rec-pill">$11,000 / mo</span>
-        <span class="rec-pill">50% Gross Margin</span>
-        <span class="rec-pill">5 Campaign Groups</span>
-        <span class="rec-pill">200 Assets / mo</span>
-        <span class="rec-pill">$132,000 Annual Revenue</span>
-        <span class="rec-pill">$66,000 Annual Profit</span>
+        <span class="rec-pill">Bundle: $11,000 / mo</span>
+        <span class="rec-pill">Performance only: $7,000 / mo</span>
+        <span class="rec-pill">Creative only: $4,500 / mo</span>
+        <span class="rec-pill">Bundle saves $500 / mo</span>
+        <span class="rec-pill">Max annual revenue: $132,000</span>
       </div>
     </div>
   </div>
@@ -637,20 +630,24 @@ table.cost-tbl tr.total-row td:last-child { color: var(--accent); font-size: 14p
 
 <script>
 var state = { margin: 50, fx: 17, platforms: 2, cg: 5, tier: 'standard' };
-var BASE_COST_MXN = 93500;
 
-// Base prices per tier (at their included platform count)
-// Lean includes 2 platforms, Standard 4, Premium 7
-var TIER_BASE  = { lean: 8000,  standard: 11000, premium: 15000 };
-var TIER_PLAT  = { lean: 2,     standard: 4,     premium: 7     };
-var PLAT_FEE   = 500; // USD per extra platform
+// Cost split: Performance ~62% of total, Creative ~38%
+// Base MXN costs
+var COST_PERF_MXN    = 58000;  // PM Lead + Looker + Dev + Leadership 60%
+var COST_CREATIVE_MXN = 35500; // Designer + Leadership 40%
+var PLAT_FEE = 500; // USD per extra platform above tier limit
+
+// Base prices per iguala (no platform add-ons)
+// lean = Performance Only (includes 4 platforms), premium = Creative Only, standard = Bundle
+var TIER_BASE = { lean: 7000, standard: 11000, premium: 4500 };
+var TIER_PLAT = { lean: 4,    standard: 4,     premium: 0   }; // creative has no platform concept
 
 function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 function pct(n) { return '~' + Math.round(n) + '%'; }
 
-// Compute tier price accounting for platform overages
 function tierPrice(key, platforms) {
   var base  = TIER_BASE[key];
+  if (key === 'premium') return base; // Creative: no platform variable
   var limit = TIER_PLAT[key];
   var extra = Math.max(0, platforms - limit);
   return base + extra * PLAT_FEE;
@@ -681,8 +678,15 @@ function update() {
   document.getElementById('marginVal').textContent = state.margin + '%';
   document.getElementById('fxVal').textContent = state.fx;
 
-  var p           = state.platforms;
-  var costUSD     = Math.round(BASE_COST_MXN / state.fx);
+  var p = state.platforms;
+
+  // Cost per iguala based on split
+  var costPerf     = Math.round(COST_PERF_MXN    / state.fx);
+  var costCreative = Math.round(COST_CREATIVE_MXN / state.fx);
+  var costBundle   = costPerf + costCreative;
+
+  var costMap = { lean: costPerf, premium: costCreative, standard: costBundle };
+  var costUSD = costMap[state.tier];
 
   // Compute each tier's quoted price
   var prices = {
@@ -709,7 +713,8 @@ function update() {
   // Update each tier card price, MXN, margin, annual
   ['lean', 'standard', 'premium'].forEach(function(t) {
     var tp     = prices[t];
-    var profit = tp - costUSD;
+    var tcost  = costMap[t];
+    var profit = tp - tcost;
     var margin = Math.round((profit / tp) * 100);
     var priceEl = document.getElementById(t === 'standard' ? 'std-price' : t === 'premium' ? 'prem-price' : 'lean-price');
     if (priceEl) priceEl.textContent = fmt(tp);
@@ -717,6 +722,28 @@ function update() {
     document.getElementById(t + '-annual').textContent = fmt(tp * 12) + ' / yr';
     document.getElementById(t + '-mxn').textContent    = '\u2248 ' + fmt(tp * state.fx) + ' MXN';
   });
+  // Update scope comparison table prices
+  var tblLean = document.getElementById('tbl-lean-price');
+  var tblPrem = document.getElementById('tbl-prem-price');
+  var tblStd  = document.getElementById('tbl-std-price');
+  if (tblLean) tblLean.textContent = fmt(prices.lean);
+  if (tblPrem) tblPrem.textContent = fmt(prices.premium);
+  if (tblStd)  tblStd.textContent  = fmt(prices.standard);
+  var tblLA = document.getElementById('tbl-lean-annual');
+  var tblPA = document.getElementById('tbl-prem-annual');
+  var tblSA = document.getElementById('tbl-std-annual');
+  if (tblLA) tblLA.textContent = fmt(prices.lean * 12);
+  if (tblPA) tblPA.textContent = fmt(prices.premium * 12);
+  if (tblSA) tblSA.textContent = fmt(prices.standard * 12);
+  var tblLM = document.getElementById('tbl-lean-margin');
+  var tblPM = document.getElementById('tbl-prem-margin');
+  var tblSM = document.getElementById('tbl-std-margin');
+  var mL = Math.round(((prices.lean - costPerf) / prices.lean) * 100);
+  var mP = Math.round(((prices.premium - costCreative) / prices.premium) * 100);
+  var mS = Math.round(((prices.standard - costBundle) / prices.standard) * 100);
+  if (tblLM) tblLM.textContent = '~' + mL + '%';
+  if (tblPM) tblPM.textContent = '~' + mP + '%';
+  if (tblSM) tblSM.textContent = '~' + mS + '%';
 
   // Controls info
   var extraPlat = Math.max(0, p - 2);
@@ -725,26 +752,19 @@ function update() {
     : 'Base cost includes standard team — platform add-ons reflected in tier prices';
   document.getElementById('controls-info').textContent = info;
 
-  // Platform analysis per tier card
+  // Platform analysis — only applies to Performance and Bundle tiers
   function applyPlatTier(valId, alertId, tierKey) {
-    var limit    = TIER_PLAT[tierKey];
-    var isMax    = tierKey === 'premium';
-    var el       = document.getElementById(valId);
-    var alEl     = document.getElementById(alertId);
-    var extra    = p - limit;
-
+    var el   = document.getElementById(valId);
+    var alEl = document.getElementById(alertId);
+    if (!el) return;
+    var limit = TIER_PLAT[tierKey];
+    var extra = p - limit;
     el.textContent = p + (p === 1 ? ' platform' : ' platforms');
     alEl.className = 'tier-alert';
-
-    if (isMax && p <= limit) {
-      el.style.color = 'var(--accent)';
-    } else if (isMax && p > limit) {
-      // Premium absorbs all — shouldn't happen at max 7 but handle gracefully
-      el.style.color = 'var(--accent)';
-    } else if (extra > 0) {
+    if (extra > 0) {
       el.style.color = 'var(--yellow)';
       alEl.classList.add('warn');
-      alEl.textContent = '+' + extra + ' platform' + (extra > 1 ? 's' : '') + ' above base — +' + fmt(extra * PLAT_FEE) + '/mo added to this tier price.';
+      alEl.textContent = '+' + extra + ' platform' + (extra > 1 ? 's' : '') + ' above base — +' + fmt(extra * PLAT_FEE) + '/mo added to price.';
     } else if (extra === 0) {
       el.style.color = 'var(--accent)';
       alEl.classList.add('ok');
@@ -756,7 +776,9 @@ function update() {
 
   applyPlatTier('lean-plat-val', 'lean-alert', 'lean');
   applyPlatTier('std-plat-val',  'std-alert',  'standard');
-  applyPlatTier('prem-plat-val', 'prem-alert', 'premium');
+  // Creative tier: no platform dimension
+  var premAlert = document.getElementById('prem-alert');
+  if (premAlert) premAlert.className = 'tier-alert';
 
   // Cost detail
   var platSurch = Math.max(0, p - 2) * PLAT_FEE;
@@ -768,6 +790,19 @@ function update() {
   document.getElementById('d-ls').textContent   = fmt(1500  / state.fx);
   document.getElementById('d-total').textContent = fmt(costUSD);
   document.getElementById('d-cost-ref').textContent = fmt(costUSD);
+  // Show relevant cost split label
+  var dpm = document.getElementById('d-pm');
+  var dgd = document.getElementById('d-gd');
+  if (state.tier === 'premium') {
+    if (dpm) dpm.style.opacity = '0.3';
+    if (dgd) dgd.style.opacity = '1';
+  } else if (state.tier === 'lean') {
+    if (dpm) dpm.style.opacity = '1';
+    if (dgd) dgd.style.opacity = '0.3';
+  } else {
+    if (dpm) dpm.style.opacity = '1';
+    if (dgd) dgd.style.opacity = '1';
+  }
   if (platSurch > 0) {
     document.getElementById('d-plat-label').textContent = 'Platform add-on (+' + platDelta + ' platforms)';
     document.getElementById('d-plat').textContent = '+' + fmt(platSurch);
